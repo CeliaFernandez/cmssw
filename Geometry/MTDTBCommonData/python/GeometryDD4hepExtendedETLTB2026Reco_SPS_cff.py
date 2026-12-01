@@ -1,6 +1,6 @@
 import FWCore.ParameterSet.Config as cms
 
-# ETL test beam 2026, SPS setup: three ETL v11 modules along z, standalone world (no BTL)
+# ETL test beam 2026: three ETL v11 modules along z, standalone world (no BTL)
 
 from Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026_SPS_cff import *
 
@@ -8,6 +8,7 @@ from Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026_SPS_cff import *
 from RecoMTD.DetLayers.mtdDetLayerGeometry_cfi import *
 from Geometry.MTDGeometryBuilder.mtdParameters_cff import *
 from Geometry.MTDNumberingBuilder.mtdNumberingGeometry_cff import *
+mtdNumberingGeometry.isTB = True
 from Geometry.MTDNumberingBuilder.mtdTopology_cfi import *
 from Geometry.MTDGeometryBuilder.mtdGeometry_cfi import *
 from Geometry.MTDGeometryBuilder.idealForDigiMTDGeometry_cff import *

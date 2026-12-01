@@ -1,5 +1,5 @@
 # GEN-SIM for the ETL test beam 2026 geometry (DD4hep), adapted from BTLTB2025_step1_DUTbehind_cfg.py
-#   cmsRun ETLTB2026_step1_cfg.py tb=Desy|SPS maxEvents=200 outputFile=ETLTB2026_step1.root
+#   cmsRun ETLTB2026_step1_cfg.py tb=SPS|DESY maxEvents=200 outputFile=ETLTB2026_step1.root
 # Pion beam along +z, starting at z = BeamPosition, transverse Gaussian profile centred on one LGAD sensor
 import FWCore.ParameterSet.Config as cms
 import FWCore.ParameterSet.VarParsing as VarParsing
@@ -8,13 +8,14 @@ options = VarParsing.VarParsing('analysis')
 options.maxEvents = 200
 options.outputFile = 'ETLTB2026_step1.root'
 options.register('tb',
-                 'Desy',
+                 'SPS',
                  VarParsing.VarParsing.multiplicity.singleton,
                  VarParsing.VarParsing.varType.string,
-                 "ETL test beam 2026 setup: Desy or SPS")
+                 "ETL test beam setup: SPS (2026) or DESY (2027)")
 options.parseArguments()
-if options.tb not in ('Desy', 'SPS'):
-    raise ValueError("tb must be 'Desy' or 'SPS', got '%s'" % options.tb)
+tbGeometry = {'SPS': 'ETLTB2026', 'DESY': 'ETLTB2027'}
+if options.tb not in tbGeometry:
+    raise ValueError("tb must be 'SPS' or 'DESY', got '%s'" % options.tb)
 
 from Configuration.Eras.Era_Phase2C22I13M9_cff import Phase2C22I13M9
 from Configuration.ProcessModifiers.dd4hep_cff import dd4hep
@@ -25,7 +26,7 @@ process.load('SimGeneral.HepPDTESSource.pythiapdt_cfi')
 process.load('FWCore.MessageService.MessageLogger_cfi')
 process.load('Configuration.EventContent.EventContent_cff')
 process.load('SimGeneral.MixingModule.mixNoPU_cfi')
-process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026Reco_%s_cff' % options.tb)
+process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtended%sReco_%s_cff' % (tbGeometry[options.tb], options.tb))
 process.load('Configuration.StandardSequences.MagneticField_0T_cff')
 process.load('Configuration.StandardSequences.Generator_cff')
 process.load('IOMC.EventVertexGenerators.VtxSmearedBeamProfile_cfi')

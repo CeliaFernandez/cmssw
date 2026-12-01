@@ -1,6 +1,6 @@
 ###############################################################################
 # Geant4 overlap check of the ETL test beam 2026 geometry (DD4hep)
-#   cmsRun g4OverlapCheck_etltb2026_cfg.py tb=Desy|SPS tol=0.0
+#   cmsRun g4OverlapCheck_etltb2026_cfg.py tb=SPS|DESY tol=0.0
 # Adapted from SimG4Core/PrintGeomInfo/test/python/g4OverlapCheckDD4hep_cfg.py
 ###############################################################################
 import FWCore.ParameterSet.Config as cms
@@ -14,22 +14,23 @@ options.register('tol',
                  "Tolerance for checking overlaps: 0.0, 0.01, 0.1, 1.0"
 )
 options.register('tb',
-                 'Desy',
+                 'SPS',
                  VarParsing.VarParsing.multiplicity.singleton,
                  VarParsing.VarParsing.varType.string,
-                 "ETL test beam 2026 setup: Desy or SPS")
+                 "ETL test beam setup: SPS (2026) or DESY (2027)")
 options.parseArguments()
-if options.tb not in ('Desy', 'SPS'):
-    raise ValueError("tb must be 'Desy' or 'SPS', got '%s'" % options.tb)
+tbGeometry = {'SPS': 'ETLTB2026', 'DESY': 'ETLTB2027'}
+if options.tb not in tbGeometry:
+    raise ValueError("tb must be 'SPS' or 'DESY', got '%s'" % options.tb)
 
-baseName = "etltb2026" + options.tb + "DD4hep"
+baseName = tbGeometry[options.tb].lower() + options.tb + "DD4hep"
 
 from Configuration.ProcessModifiers.dd4hep_cff import dd4hep
 from Configuration.Eras.Era_Phase2C22I13M9_cff import Phase2C22I13M9
 process = cms.Process('G4PrintGeometry', Phase2C22I13M9, dd4hep)
 
 process.load('FWCore.MessageService.MessageLogger_cfi')
-process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026Reco_%s_cff' % options.tb)
+process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtended%sReco_%s_cff' % (tbGeometry[options.tb], options.tb))
 
 from SimG4Core.PrintGeomInfo.g4TestGeometry_cfi import *
 process = checkOverlap(process)
