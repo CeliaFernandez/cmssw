@@ -26,6 +26,7 @@
 #include "DataFormats/ForwardDetId/interface/ETLDetId.h"
 #include "DataFormats/FTLRecHitSoA/interface/ETLBaseRecHitHostCollection.h"
 #include "DataFormats/FTLRecHitSoA/interface/ETLRecHitHostCollection.h"
+#include "DataFormats/FTLRecHit/interface/MTDRecHitCollections.h"
 #include "DataFormats/TrackerRecHit2D/interface/MTDTrackingRecHit.h"
 
 #include "SimDataFormats/CrossingFrame/interface/CrossingFrame.h"
@@ -74,7 +75,7 @@ private:
   const int layer2DiskSide_;
 
   edm::EDGetTokenT<etlrechit::ETLBaseRecHitHostCollection> etlBaseRecHitsSoAToken_;
-  edm::EDGetTokenT<etlrechit::ETLRecHitHostCollection> etlRecHitsSoAToken_;
+  edm::EDGetTokenT<edm::SortedCollection<etlrechit::ETLRecHit>> etlRecHitsToken_;
   edm::EDGetTokenT<CrossingFrame<PSimHit>> etlSimHitsToken_;
   edm::EDGetTokenT<MTDTrackingDetSetVector> mtdTrackingHitToken_;
 
@@ -130,8 +131,8 @@ EtlLocalRecoTBValidation::EtlLocalRecoTBValidation(const edm::ParameterSet& iCon
       layer2DiskSide_(iConfig.getParameter<int>("layer2DiskSide")),
       mtdgeoToken_(esConsumes<MTDGeometry, MTDDigiGeometryRecord>()),
       mtdtopoToken_(esConsumes<MTDTopology, MTDTopologyRcd>()) {
-  etlRecHitsSoAToken_ =
-      consumes<etlrechit::ETLRecHitHostCollection>(iConfig.getParameter<edm::InputTag>("recHitsSoATag"));
+  etlRecHitsToken_ =
+      consumes<edm::SortedCollection<etlrechit::ETLRecHit>>(iConfig.getParameter<edm::InputTag>("recHitsTag"));
   etlBaseRecHitsSoAToken_ =
       consumes<etlrechit::ETLBaseRecHitHostCollection>(iConfig.getParameter<edm::InputTag>("baseRecHitsSoATag"));
   etlSimHitsToken_ = consumes<CrossingFrame<PSimHit>>(iConfig.getParameter<edm::InputTag>("simHitsTag"));
@@ -153,7 +154,7 @@ void EtlLocalRecoTBValidation::analyze(const edm::Event& iEvent, const edm::Even
   MTDGeomUtil geomUtil;
   geomUtil.setGeometry(geom);
 
-  auto etlRecHitsSoAHandle = makeValid(iEvent.getHandle(etlRecHitsSoAToken_));
+  auto etlRecHitsHandle = makeValid(iEvent.getHandle(etlRecHitsToken_));
   auto etlSimHitsHandle = makeValid(iEvent.getHandle(etlSimHitsToken_));
   MixCollection<PSimHit> etlSimHits(etlSimHitsHandle.product());
 
@@ -222,14 +223,13 @@ void EtlLocalRecoTBValidation::analyze(const edm::Event& iEvent, const edm::Even
 
   // --- Loop over the ELT RECO hits
   unsigned int n_reco_etl[3] = {0, 0, 0};
-  std::vector<etlrechit::ETLRecHitSoA::ConstView::const_element> recHitsPerLayer[3];
-  for (int i = 0; i < etlRecHitsSoAHandle->view().metadata().size(); i++) {
-    auto recHit = etlRecHitsSoAHandle->view()[i];
+  std::vector<etlrechit::ETLRecHit> recHitsPerLayer[3];
+  for (auto const& recHit : *etlRecHitsHandle) {
     LogTrace("EtlLocalRecoTBValidation")
-        << "@RH detid " << recHit.rawDetId() << " r/c " << recHit.row() << "/" << recHit.column() << " ToA,dToA,ToT "
+        << "@RH detid " << recHit.detId().rawId() << " r/c " << recHit.row() << "/" << recHit.column() << " ToA,dToA,ToT "
         << recHit.toa() << ", " << recHit.toa_error() << ", " << recHit.tot();
     double weight = 1.0;
-    ETLDetId detId = recHit.rawDetId();
+    ETLDetId detId = recHit.detId().rawId();
     DetId geoId = detId.geographicalId();
     const MTDGeomDet* thedet = geom->idToDet(geoId);
     if (thedet == nullptr)
@@ -310,7 +310,7 @@ void EtlLocalRecoTBValidation::analyze(const edm::Event& iEvent, const edm::Even
 
   // --- Dummy analysis
   bool tripletExists = (n_reco_etl[0] == 1 && n_reco_etl[1] == 1 && n_reco_etl[2] == 1);
-  std::vector<etlrechit::ETLRecHitSoA::ConstView::const_element> triplet;
+  std::vector<etlrechit::ETLRecHit> triplet;
 
   if (tripletExists) {
     for (int idet = 0; idet < 3; idet++) {
@@ -474,7 +474,7 @@ void EtlLocalRecoTBValidation::fillDescriptions(edm::ConfigurationDescriptions& 
   edm::ParameterSetDescription desc;
 
   desc.add<std::string>("folder", "MTD/ETL/LocalRecoTB");
-  desc.add<edm::InputTag>("recHitsSoATag", edm::InputTag("etlRecHitsSoA"));
+  desc.add<edm::InputTag>("recHitsTag", edm::InputTag("etlRecHitsAoS","etlRecHits"));
   desc.add<edm::InputTag>("baseRecHitsSoATag", edm::InputTag("etlBaseRecHitsSoA"));
   desc.add<edm::InputTag>("simHitsTag", edm::InputTag("mix", "g4SimHitsFastTimerHitsEndcap"));
   desc.add<edm::InputTag>("trkHitTag", edm::InputTag("mtdTrackingRecHits"));
