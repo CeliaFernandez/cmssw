@@ -35,8 +35,13 @@ ETLRecHitSoAToAoSProducer::ETLRecHitSoAToAoSProducer(edm::ParameterSet const& ps
 
 void ETLRecHitSoAToAoSProducer::fillDescriptions(edm::ConfigurationDescriptions& descriptions) {
   edm::ParameterSetDescription desc;
+<<<<<<< HEAD
   desc.add<edm::InputTag>("etlRecHitsSoATag", edm::InputTag("etlRecHitsSoA"));
   desc.add<std::string>("etlRecHitsAoSTag", "etlRecHits");
+=======
+  desc.add<edm::InputTag>("etlRecHitSoA", edm::InputTag("etlRecHitsSoA"));
+  desc.add<std::string>("etlRecHitAoSTag", "FTLEndcap");
+>>>>>>> icosivi/ETLTB2026_group
   descriptions.add("etlRecHitSoAToAoSProducer", desc);
 }
 
