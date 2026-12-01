@@ -92,8 +92,6 @@ private:
   MonitorElement* meZOccupancy_[3];
   MonitorElement* meHitMap_[3];
   MonitorElement* meLocalOccupancy_[3];
-  MonitorElement* meHitXlocal_[3];
-  MonitorElement* meHitYlocal_[3];
 
   MonitorElement* meDeltaT_[3];
   MonitorElement* meToAvsToA_[3];  // pairs: 0-1, 1-2, 2-0
@@ -410,10 +408,6 @@ void EtlLocalRecoTBValidation::bookHistograms(DQMStore::IBooker& ibook,
       1.1);
   
   }
-  meHitXlocal_[0] = ibook.book1D("EtlHitXlocalZneg", "ETL RECO local X (-Z);X_{RECO}^{LOC} [cm]", 100, -2.2, 2.2);
-  meHitXlocal_[1] = ibook.book1D("EtlHitXlocalZpos", "ETL RECO local X (+Z);X_{RECO}^{LOC} [cm]", 100, -2.2, 2.2);
-  meHitYlocal_[0] = ibook.book1D("EtlHitYlocalZneg", "ETL RECO local Y (-Z);Y_{RECO}^{LOC} [cm]", 50, -1.1, 1.1);
-  meHitYlocal_[1] = ibook.book1D("EtlHitYlocalZpos", "ETL RECO local Y (-Z);Y_{RECO}^{LOC} [cm]", 50, -1.1, 1.1);
 
   meTimeRes_ = ibook.book1D("EtlTimeRes", "ETL time resolution;T_{RECO}-T_{SIM}", 100, -0.5, 0.5);
   meTPullvsE_ = ibook.bookProfile(
