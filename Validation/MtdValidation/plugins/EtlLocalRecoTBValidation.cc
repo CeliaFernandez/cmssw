@@ -185,11 +185,11 @@ void EtlLocalRecoTBValidation::analyze(const edm::Event& iEvent, const edm::Even
     int idet = -1;
     int ietroc = 2 * (id.modType() - 1) + (id.sensor() - 1);
 
-    if ( (id.zside() == 1) && (id.nDisc() == layer0Disk_) && (id.discSide() == layer0DiskSide_) ) {
+    if ( (id.nDisc() == layer0Disk_) && (id.discSide() == layer0DiskSide_) ) {
       idet = 0;
-    } else if ( (id.zside() == 1) && (id.nDisc() == layer1Disk_) && (id.discSide() == layer1DiskSide_) ) {
+    } else if ( (id.nDisc() == layer1Disk_) && (id.discSide() == layer1DiskSide_) ) {
       idet = 1;
-    } else if ( (id.zside() == 1) && (id.nDisc() == layer2Disk_) && (id.discSide() == layer2DiskSide_) ) {
+    } else if ( (id.nDisc() == layer2Disk_) && (id.discSide() == layer2DiskSide_) ) {
       idet = 2;
     } else {
       //edm::LogWarning("EtlLocalRecoTBValidation") << "Unknown ETL DetId configuration for test beam setup: " << id;
@@ -245,11 +245,11 @@ void EtlLocalRecoTBValidation::analyze(const edm::Event& iEvent, const edm::Even
 
     int ietroc = 2 * (detId.modType() - 1) + (detId.sensor() - 1);
 
-    if ( (detId.zside() == 1) && (detId.nDisc() == layer0Disk_) && (detId.discSide() == layer0DiskSide_) ) {
+    if ( (detId.nDisc() == layer0Disk_) && (detId.discSide() == layer0DiskSide_) ) {
       idet = 0;
-    } else if ( (detId.zside() == 1) && (detId.nDisc() == layer1Disk_) && (detId.discSide() == layer1DiskSide_) ) {
+    } else if ( (detId.nDisc() == layer1Disk_) && (detId.discSide() == layer1DiskSide_) ) {
       idet = 1;
-    } else if ( (detId.zside() == 1) && (detId.nDisc() == layer2Disk_) && (detId.discSide() == layer2DiskSide_) ) {
+    } else if ( (detId.nDisc() == layer2Disk_) && (detId.discSide() == layer2DiskSide_) ) {
       idet = 2;
     } else {
       //edm::LogWarning("EtlLocalRecoTBValidation") << "Unknown ETL DetId configuration for test beam setup: " << detId;
