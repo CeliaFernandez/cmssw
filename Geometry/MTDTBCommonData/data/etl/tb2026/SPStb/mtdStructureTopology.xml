@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <DDDefinition xmlns="http://www.cern.ch/cms/DDL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.cern.ch/cms/DDL ../../../DetectorDescription/Schema/DDLSchema.xsd">
 
-<!-- Same as Geometry/MTDCommonData/data/mtdParameters/v9/mtdStructureTopology.xml, ETL only (ETL test beam 2026) -->
+<!-- Same as Geometry/MTDCommonData/data/mtdParameters/v9/mtdStructureTopology.xml, ETL only (ETL test beam 2026, SPS setup) -->
 
 <SpecParSection label="mtdStructureTopology.xml">
 

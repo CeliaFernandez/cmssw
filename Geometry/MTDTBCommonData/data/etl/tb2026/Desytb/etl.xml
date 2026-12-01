@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <DDDefinition>
   <!--
-      ETL test beam 2026: three single-module planes along z.
+      ETL test beam 2026, DESY setup: three single-module planes along z.
 
       The module is the ETL v11 one (Geometry/MTDCommonData/data/etl/v11/etl.xml): 2 half modules,
       each with 2 LGAD sensors of 16x16 pixels (1.3 mm pitch).
@@ -17,7 +17,7 @@
         plane 2 (z = TBplane2_z) : Disc1Timing / DiscSector_Back_1
         plane 3 (z = TBplane3_z) : Disc2Timing / DiscSector_Front_2
       The z positions refer to the centre of the module, in the cms:OCMS frame (the envelopes
-      defined in Geometry/MTDTBCommonData/data/etl/tb2026/cms.xml are centred in the origin and
+      defined in Geometry/MTDTBCommonData/data/etl/tb2026/Desytb/cms.xml are centred in the origin and
       allow |z| up to about 1 m).
       All the containers are boxes filled with air.
   -->

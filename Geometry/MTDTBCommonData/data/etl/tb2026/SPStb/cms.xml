@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <DDDefinition>
   <!--
-      Minimal world for the ETL test beam 2026 (see etl.xml in the same directory).
+      Minimal world for the ETL test beam 2026, SPS setup (see etl.xml in the same directory).
       OCMS -> CALOECTSFront -> CALOECFront -> etl:EndcapTimingLayer
       CALOECTSFront (copy 1, +z side) and CALOECFront are kept to provide the volume levels expected
       by ETLNumberingScheme. All the volumes are boxes centred in the origin and filled with air.

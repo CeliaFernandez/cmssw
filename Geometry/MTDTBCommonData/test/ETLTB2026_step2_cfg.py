@@ -1,5 +1,5 @@
 # DIGI (+ MTD local reco) for the ETL test beam 2026 geometry (DD4hep), adapted from BTLTB2025_step2_DUTbehind_cfg.py
-#   cmsRun ETLTB2026_step2_cfg.py inputFiles=file:ETLTB2026_step1.root outputFile=ETLTB2026_step2.root tbDigi=True
+#   cmsRun ETLTB2026_step2_cfg.py tb=Desy|SPS inputFiles=file:ETLTB2026_step1.root outputFile=ETLTB2026_step2.root tbDigi=True
 # tbDigi=False runs the ETL digitizer with the standard CMS parameters
 import FWCore.ParameterSet.Config as cms
 import FWCore.ParameterSet.VarParsing as VarParsing
@@ -11,7 +11,14 @@ options.register('tbDigi', True, VarParsing.VarParsing.multiplicity.singleton, V
                  "apply the test beam settings to the ETL digitizer")
 options.register('localReco', True, VarParsing.VarParsing.multiplicity.singleton, VarParsing.VarParsing.varType.bool,
                  "run the MTD local reconstruction")
+options.register('tb',
+                 'Desy',
+                 VarParsing.VarParsing.multiplicity.singleton,
+                 VarParsing.VarParsing.varType.string,
+                 "ETL test beam 2026 setup: Desy or SPS")
 options.parseArguments()
+if options.tb not in ('Desy', 'SPS'):
+    raise ValueError("tb must be 'Desy' or 'SPS', got '%s'" % options.tb)
 
 from Configuration.Eras.Era_Phase2C22I13M9_cff import Phase2C22I13M9
 from Configuration.ProcessModifiers.dd4hep_cff import dd4hep
@@ -23,7 +30,7 @@ process.load('SimGeneral.HepPDTESSource.pythiapdt_cfi')
 process.load('FWCore.MessageService.MessageLogger_cfi')
 process.load('Configuration.EventContent.EventContent_cff')
 process.load('SimGeneral.MixingModule.mixNoPU_cfi')
-process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026Reco_cff')
+process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026Reco_%s_cff' % options.tb)
 process.load('Configuration.StandardSequences.MagneticField_0T_cff')
 process.load('Configuration.StandardSequences.Digi_cff')
 process.load('Configuration.StandardSequences.EndOfProcess_cff')

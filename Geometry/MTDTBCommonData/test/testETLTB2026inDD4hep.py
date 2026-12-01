@@ -1,4 +1,16 @@
 import FWCore.ParameterSet.Config as cms
+import FWCore.ParameterSet.VarParsing as VarParsing
+
+# usage: cmsRun testETLTB2026inDD4hep.py tb=Desy|SPS
+options = VarParsing.VarParsing()
+options.register('tb',
+                 'Desy',
+                 VarParsing.VarParsing.multiplicity.singleton,
+                 VarParsing.VarParsing.varType.string,
+                 "ETL test beam 2026 setup: Desy or SPS")
+options.parseArguments()
+if options.tb not in ('Desy', 'SPS'):
+    raise ValueError("tb must be 'Desy' or 'SPS', got '%s'" % options.tb)
 
 from Configuration.ProcessModifiers.dd4hep_cff import dd4hep
 from Configuration.Eras.Era_Phase2C22I13M9_cff import Phase2C22I13M9
@@ -55,7 +67,7 @@ process.MessageLogger.files.mtdCommonDataDD4hep = cms.untracked.PSet(
     threshold = cms.untracked.string('INFO')
 )
 
-process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026Reco_cff')
+process.load('Geometry.MTDTBCommonData.GeometryDD4hepExtendedETLTB2026Reco_%s_cff' % options.tb)
 
 process.testETL = cms.EDAnalyzer("DD4hep_TestMTDIdealGeometry",
                                  DDDetector = cms.ESInputTag('',''),
