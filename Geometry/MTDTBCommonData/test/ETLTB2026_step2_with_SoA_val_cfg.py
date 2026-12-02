@@ -119,6 +119,12 @@ process.DQMoutput = cms.OutputModule("DQMRootOutputModule",
 
 process.validation_step = cms.Path(process.etlSimHitsValid + process.etlDigiHitsValid + process.etlDigiSoAHitsValid +
                                    process.etlLocalRecoSoAValid)
+
+# ETL test-beam validation plugin
+from Validation.MtdValidation.etlLocalRecoTBValid_cfi import etlLocalRecoTBValid
+process.etlLocalRecoTBValid = etlLocalRecoTBValid.clone()
+process.validation_step += process.etlLocalRecoTBValid
+
 process.DQMoutput_step = cms.EndPath(process.DQMoutput)
 process.schedule = cms.Schedule(*steps, process.validation_step, process.endjob_step,
                                 process.FEVTDEBUGoutput_step, process.DQMoutput_step)

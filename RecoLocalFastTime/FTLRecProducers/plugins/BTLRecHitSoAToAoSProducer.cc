@@ -35,13 +35,8 @@ BTLRecHitSoAToAoSProducer::BTLRecHitSoAToAoSProducer(edm::ParameterSet const& ps
 
 void BTLRecHitSoAToAoSProducer::fillDescriptions(edm::ConfigurationDescriptions& descriptions) {
   edm::ParameterSetDescription desc;
-<<<<<<< HEAD
   desc.add<edm::InputTag>("btlRecHitsSoATag", edm::InputTag("btlRecHitsSoA"));
   desc.add<std::string>("btlRecHitsAoSTag", "btlRecHits");
-=======
-  desc.add<edm::InputTag>("btlRecHitSoA", edm::InputTag("btlRecHitsSoA"));
-  desc.add<std::string>("btlRecHitAoSTag", "FTLBarrel");
->>>>>>> icosivi/ETLTB2026_group
   descriptions.add("btlRecHitSoAToAoSProducer", desc);
 }
 
